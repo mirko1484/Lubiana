@@ -19,6 +19,7 @@ const TIPI = {
     pesce:        { nome: "Pesce", icona: "🐟" },
     autore:       { nome: "Cucina d'autore", icona: "👨‍🍳" },
     colazione:    { nome: "Colazione", icona: "🍳" },
+    street:       { nome: "Street food", icona: "🌭" },
   },
   bere: {
     vino:     { nome: "Vino", icona: "🍷" },
@@ -180,6 +181,28 @@ const LUOGHI = [
     desc: "Bistrot francese elegante con giardino, croissant appena sfornati ed eggs benedict.",
     voto: 4, consiglio: "Atmosfera romantica, vicino alla Biblioteca Nazionale.", orari: "Lun–Sab 7:30–23, Dom 7:30–18",
     keto: 2, ketoNota: "Uova e omelette sì, croissant e croque monsieur no." },
+
+  // Street food
+  { id: "klobasarna", cat: "mangiare", tipo: "street", nome: "Klobasarna", lat: 46.05040, lng: 14.50788, prezzo: "€", indirizzo: "Ciril-Metodov trg 15",
+    desc: "Il chiosco della vera kranjska klobasa, la salsiccia della Carniola, servita con senape e cren. Ci sono anche jota e štruklji.",
+    voto: 5, consiglio: "Lo street food sloveno per eccellenza, accanto alla cattedrale. Si mangia in piedi o da asporto.", orari: "Tutti i giorni 10–21",
+    keto: 2, ketoNota: "La salsiccia intera con senape e cren va bene; niente pane, niente jota (fagioli e patate), niente štruklji." },
+  { id: "walter", cat: "mangiare", tipo: "street", nome: "Das ist Walter", lat: 46.04785, lng: 14.49917, prezzo: "€", indirizzo: "Borštnikov trg 3",
+    desc: "Cucina di strada bosniaca: ćevapčići alla griglia, pite, sarme e baklava. Porzioni enormi.",
+    voto: 4, consiglio: "Se avete voglia di Balcani: i ćevapi sono il pezzo forte.", orari: "Lun–Ven 10–23, Sab 11–23, Dom 11–20",
+    keto: 3, ketoNota: "Ćevapi o carne alla griglia con cipolla e kajmak, senza la lepinja (il pane)." },
+  { id: "burek-olimpija", cat: "mangiare", tipo: "street", nome: "Burek Olimpija", lat: 46.05673, lng: 14.50622, prezzo: "€", indirizzo: "Slovenska cesta 58",
+    desc: "Il burek più famoso della città, aperto 24 ore su 24: al formaggio, alla carne, perfino il pizza-burek.",
+    voto: 4, consiglio: "Il classico dopo una serata: un burek al formaggio e uno yogurt da bere.", orari: "Aperto 24 ore",
+    keto: 1, ketoNota: "È tutto pasta sfoglia: per lei niente." },
+  { id: "nobel-burek", cat: "mangiare", tipo: "street", nome: "Nobel Burek", lat: 46.05599, lng: 14.50801, prezzo: "€", indirizzo: "Miklošičeva cesta 30",
+    desc: "L'altro storico del burek, sempre aperto, con anche kebab.",
+    voto: 3, consiglio: "Alternativa a Olimpija, vicino alla stazione.", orari: "Aperto 24 ore",
+    keto: 1, ketoNota: "Burek no; al massimo la carne del kebab senza pane." },
+  { id: "ondori", cat: "mangiare", tipo: "street", nome: "Ondori Street Food", lat: 46.04723, lng: 14.50605, prezzo: "€€", indirizzo: "Gallusovo nabrežje 25",
+    desc: "Street food giapponese sul fiume: ramen, poke bowl, sushi pressato.",
+    voto: 3, consiglio: "Buono per cambiare, ma un po' caro per essere street food.", orari: "Lun–Sab 11–22, Dom 12–22",
+    keto: 2, ketoNota: "Poke al tonno o carne: chiedi di sostituire il riso con verdure, se possibile." },
 
   // ---------- BERE ----------
   // Vino

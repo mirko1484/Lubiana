@@ -4,7 +4,7 @@ PWA per girare Lubiana: usa il GPS del telefono e mostra luoghi, ristoranti, bir
 
 ## Funzioni
 - **Vicino**: lista ordinata per distanza, con tempo a piedi, direzione e filtri per categoria
-- **Tipologie**: Mangiare (tradizionale, carne e griglia, pesce, cucina d'autore, colazione) e Bere (vino, cocktail, birra)
+- **Tipologie**: Mangiare (tradizionale, carne e griglia, pesce, cucina d'autore, colazione, street food) e Bere (vino, cocktail, birra)
 - **Keto**: ogni locale ha un livello (🥑●●● facile, ●●○ con accortezze, ●○○ difficile) e una nota su cosa ordinare. Il filtro "Keto ok" nasconde i posti difficili e mostra alcune frasi utili in sloveno
 - **Mappa**: tutti i posti su OpenStreetMap con la tua posizione
 - **Programma**: l'itinerario del 5 e 6 gennaio, con le tappe collegate ai posti

@@ -1,6 +1,6 @@
 // Service worker: app utilizzabile anche con connessione scarsa.
 // Cambia VERSIONE ogni volta che modifichi i file, così i telefoni scaricano l'aggiornamento.
-const VERSIONE = "lubiana-v2";
+const VERSIONE = "lubiana-v3";
 const FILE_APP = ["./", "index.html", "style.css", "app.js", "data.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png",
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
