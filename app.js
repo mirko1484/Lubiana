@@ -14,6 +14,8 @@
     hotel: store.get("hotel", null),
     origin: store.get("origin", "me"),
     cat: "tutti",
+    tipo: null,
+    keto: store.get("keto", false),
     visti: new Set(store.get("visti", [])),
     avvisati: new Set(),
     picking: false,
@@ -70,25 +72,45 @@
   // ---------- lista ----------
   function renderChips() {
     const cats = [["tutti", "Tutti", "✨"], ...Object.entries(CATEGORIE).map(([k, c]) => [k, c.nome, c.icona])];
-    $("#chips").innerHTML = cats.map(([k, n, i]) =>
-      `<button class="chip ${state.cat === k ? "active" : ""}" data-cat="${k}">${i} ${n}</button>`).join("");
+    let html = `<div class="chips-row">` + cats.map(([k, n, i]) =>
+      `<button class="chip ${state.cat === k ? "active" : ""}" data-cat="${k}">${i} ${n}</button>`).join("")
+      + `<button class="chip keto ${state.keto ? "active" : ""}" data-keto="1">🥑 Keto ok</button></div>`;
+    const tipi = TIPI[state.cat];
+    if (tipi) {
+      html += `<div class="chips-row sub">` +
+        `<button class="chip small ${!state.tipo ? "active" : ""}" data-tipo="">Tutti</button>` +
+        Object.entries(tipi).map(([k, t]) =>
+          `<button class="chip small ${state.tipo === k ? "active" : ""}" data-tipo="${k}">${t.icona} ${t.nome}</button>`).join("") + `</div>`;
+    }
+    $("#chips").innerHTML = html;
+  }
+
+  const tipoDi = l => (l.tipo && TIPI[l.cat]) ? TIPI[l.cat][l.tipo] : null;
+  const ketoBadge = l => l.keto ? `<span class="kb" style="color:${KETO[l.keto].colore}" title="${KETO[l.keto].nome}">🥑${"●".repeat(l.keto)}${"○".repeat(3 - l.keto)}</span>` : "";
+  function cardFrasi() {
+    return `<details class="card pad frasi"><summary>🥑 Frasi utili al ristorante (sloveno)</summary>${FRASI_KETO.map(([it, sl]) =>
+      `<div class="frase"><span>${esc(it)}</span><b>${esc(sl)}</b></div>`).join("")}</details>`;
   }
 
   function renderLista() {
     const o = origine();
     let lista = LUOGHI.filter(l => state.cat === "tutti" || l.cat === state.cat)
+      .filter(l => !state.tipo || l.tipo === state.tipo)
+      .filter(l => !state.keto || !l.keto || l.keto >= 2)
       .map(l => ({ l, d: distanza(o, l), g: direzione(o, l) }))
       .sort((a, b) => (state.visti.has(a.l.id) - state.visti.has(b.l.id)) || a.d - b.d);
 
-    $("#lista").innerHTML = lista.map(({ l, d, g }, i) => {
+    const testa = state.keto ? cardFrasi() : "";
+    if (!lista.length) { $("#lista").innerHTML = testa + `<p class="hint" style="text-align:center">Nessun posto con questi filtri.</p>`; return; }
+    $("#lista").innerHTML = testa + lista.map(({ l, d, g }, i) => {
       const c = CATEGORIE[l.cat];
       const visto = state.visti.has(l.id);
       const sez = visto && (i === 0 || !state.visti.has(lista[i-1].l.id)) ? `<div class="sezione">Già visti</div>` : "";
       return `${sez}<button class="item ${visto ? "visto" : ""} ${d < VICINO_M && o.tipo === "me" ? "vicinissimo" : ""}" data-id="${l.id}">
-        <div class="ico" style="background:${c.colore}1f">${c.icona}</div>
+        <div class="ico" style="background:${c.colore}1f">${tipoDi(l)?.icona || c.icona}</div>
         <div class="body">
           <div class="nome">${esc(l.nome)}</div>
-          <div class="meta"><span class="stars">${stelle(l.voto)}</span>${l.prezzo ? " · " + l.prezzo : ""}${l.durata ? " · ⏱ " + l.durata : ""}</div>
+          <div class="meta"><span class="stars">${stelle(l.voto)}</span>${tipoDi(l) ? " · " + tipoDi(l).nome : ""}${l.prezzo ? " · " + l.prezzo : ""}${l.durata ? " · ⏱ " + l.durata : ""} ${ketoBadge(l)}</div>
           <div class="desc">${esc(l.desc)}</div>
         </div>
         <div class="dist"><b>${fmtDist(d)}</b><small>🚶 ${fmtTempo(d)}</small>
@@ -112,10 +134,11 @@
     const eHotel = state.hotel && state.hotel.id === l.id;
 
     $("#sheet").innerHTML = `<div class="grip"></div>
-      <h2>${c.icona} ${esc(l.nome)}</h2>
-      <div class="cat">${c.nome} · <span class="stars">${stelle(l.voto)}</span></div>
+      <h2>${tipoDi(l)?.icona || c.icona} ${esc(l.nome)}</h2>
+      <div class="cat">${c.nome}${tipoDi(l) ? " · " + tipoDi(l).icona + " " + tipoDi(l).nome : ""} · <span class="stars">${stelle(l.voto)}</span></div>
       <p>${esc(l.desc)}</p>
       ${l.consiglio ? `<div class="consiglio"><b>Il mio consiglio</b>${esc(l.consiglio)}</div>` : ""}
+      ${l.keto ? `<div class="consiglio" style="border-left-color:${KETO[l.keto].colore}"><b style="color:${KETO[l.keto].colore}">🥑 Per Laura · ${KETO[l.keto].nome}</b>${esc(l.ketoNota || "")}</div>` : ""}
       <dl class="info">${righe.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
       <div class="azioni">
         <a class="btn primary span2" style="text-align:center;text-decoration:none" href="${linkNaviga(l)}" target="_blank" rel="noopener">🚶 Portami lì</a>
@@ -124,6 +147,7 @@
         <button class="btn span2" data-act="visto" data-id="${l.id}">${visto ? "↩︎ Togli da “già visti”" : "✓ Segna come visto"}</button>
         ${l.cat === "dormire" ? `<button class="btn span2" data-act="hotel" data-id="${l.id}">${eHotel ? "✓ È il tuo albergo" : "🛏️ Imposta come mio albergo"}</button>` : ""}
       </div>`;
+    $("#toast").classList.add("hidden");
     $("#sheet").classList.remove("hidden");
     $("#sheet-bg").classList.remove("hidden");
   }
@@ -161,9 +185,9 @@
     L.control.zoom({ position: "topright" }).addTo(map);
     LUOGHI.forEach(l => {
       const c = CATEGORIE[l.cat];
-      markers[l.id] = L.marker([l.lat, l.lng], { icon: iconaPin(c, state.visti.has(l.id)) })
+      markers[l.id] = L.marker([l.lat, l.lng], { icon: iconaPin(c, state.visti.has(l.id), tipoDi(l)?.icona) })
         .addTo(map)
-        .bindPopup(`<b>${esc(l.nome)}</b><br><span class="stars">${stelle(l.voto)}</span><br><button data-open="${l.id}">Dettagli</button>`);
+        .bindPopup(`<b>${esc(l.nome)}</b><br><span class="stars">${stelle(l.voto)}</span> ${ketoBadge(l)}<br><button data-open="${l.id}">Dettagli</button>`);
     });
     map.on("popupopen", e => {
       const b = e.popup.getElement().querySelector("button[data-open]");
@@ -177,11 +201,11 @@
     });
     disegnaHotel();
   }
-  function iconaPin(c, visto) {
+  function iconaPin(c, visto, ic) {
     return L.divIcon({ className: "", iconSize: [32, 32], iconAnchor: [16, 32], popupAnchor: [0, -30],
-      html: `<div class="pin ${visto ? "visto" : ""}" style="background:${c.colore}"><span>${c.icona}</span></div>` });
+      html: `<div class="pin ${visto ? "visto" : ""}" style="background:${c.colore}"><span>${ic || c.icona}</span></div>` });
   }
-  function aggiornaPin() { LUOGHI.forEach(l => markers[l.id]?.setIcon(iconaPin(CATEGORIE[l.cat], state.visti.has(l.id)))); }
+  function aggiornaPin() { LUOGHI.forEach(l => markers[l.id]?.setIcon(iconaPin(CATEGORIE[l.cat], state.visti.has(l.id), tipoDi(l)?.icona))); }
   function disegnaMe() {
     if (!map || !state.me) return;
     const ll = [state.me.lat, state.me.lng];
@@ -210,7 +234,7 @@
     $("#programma").innerHTML = PROGRAMMA.map(g => `<div class="giorno"><h2>${g.giorno}</h2>${
       g.tappe.map(t => {
         const l = t.luogo && byId[t.luogo];
-        const sub = l ? `${CATEGORIE[l.cat].icona} ${esc(l.nome)} · ${fmtDist(distanza(o, l))}` : "";
+        const sub = l ? `${tipoDi(l)?.icona || CATEGORIE[l.cat].icona} ${esc(l.nome)} · ${fmtDist(distanza(o, l))}` : "";
         return `<button class="tappa" ${l ? `data-id="${l.id}"` : "disabled"}>
           <div class="ora">${t.ora}</div><div class="t">${esc(t.testo)}${sub ? `<small>${sub}</small>` : ""}</div></button>`;
       }).join("")}</div>`).join("");
@@ -284,7 +308,13 @@
     if (v === "mappa" && map) setTimeout(() => map.invalidateSize(), 30);
   }
   document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => vai(b.dataset.view));
-  $("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { state.cat = b.dataset.cat; renderChips(); renderLista(); } });
+  $("#chips").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    if (b.dataset.keto) { state.keto = !state.keto; store.set("keto", state.keto); }
+    else if (b.dataset.tipo !== undefined) state.tipo = b.dataset.tipo || null;
+    else { state.cat = b.dataset.cat; state.tipo = null; }
+    renderChips(); renderLista();
+  });
   $("#lista").addEventListener("click", e => { const b = e.target.closest(".item"); if (b) apriScheda(b.dataset.id); });
   $("#programma").addEventListener("click", e => { const b = e.target.closest(".tappa[data-id]"); if (b) apriScheda(b.dataset.id); });
 

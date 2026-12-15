@@ -29,8 +29,18 @@ main{position:fixed;top:calc(74px + var(--safe-t));bottom:calc(62px + var(--safe
 #map{position:absolute;inset:0}
 
 /* chips */
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
+.chips{padding-bottom:6px}
+.chips-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chips-row::-webkit-scrollbar{display:none}
+.chips-row.sub .chip{font-size:13px;padding:5px 10px}
+.chip.small.active{background:var(--text);border-color:var(--text);color:var(--card)}
+.chip.keto.active{background:#2B8A3E;border-color:#2B8A3E}
+.kb{font-size:11px;letter-spacing:-1px;white-space:nowrap}
+.frasi{font-size:13.5px;margin-bottom:8px}
+.frasi summary{font-weight:700;color:#2B8A3E;cursor:pointer}
+.frasi[open] summary{margin-bottom:6px}
+.frase{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line)}
+.frase span{color:var(--muted)} .frase b{text-align:right}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:20px;font-size:14px}
 .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
 

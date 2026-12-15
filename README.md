@@ -4,6 +4,8 @@ PWA per girare Lubiana: usa il GPS del telefono e mostra luoghi, ristoranti, bir
 
 ## Funzioni
 - **Vicino**: lista ordinata per distanza, con tempo a piedi, direzione e filtri per categoria
+- **Tipologie**: Mangiare (tradizionale, carne e griglia, pesce, cucina d'autore, colazione) e Bere (vino, cocktail, birra)
+- **Keto**: ogni locale ha un livello (🥑●●● facile, ●●○ con accortezze, ●○○ difficile) e una nota su cosa ordinare. Il filtro "Keto ok" nasconde i posti difficili e mostra alcune frasi utili in sloveno
 - **Mappa**: tutti i posti su OpenStreetMap con la tua posizione
 - **Programma**: l'itinerario del 5 e 6 gennaio, con le tappe collegate ai posti
 - **Albergo**: scegli l'albergo dalla lista, incolla un link di Google Maps o delle coordinate, usa la posizione attuale oppure tocca la mappa. In alto passi da "Io" ad "Albergo" per calcolare le distanze da lì
@@ -22,7 +24,7 @@ PWA per girare Lubiana: usa il GPS del telefono e mostra luoghi, ristoranti, bir
 Il GPS funziona solo in HTTPS, e GitHub Pages lo è già.
 
 ## Modificare i posti
-Luoghi, categorie e programma sono tutti in `data.js`. Per aggiungere un posto copia un blocco e cambia nome, coordinate, descrizione e voto.
+Luoghi, categorie e programma sono tutti in `data.js`. Per aggiungere un posto copia un blocco e cambia nome, coordinate, descrizione, voto e, per i locali, `tipo`, `keto` e `ketoNota`.
 Le coordinate le prendi da Google Maps tenendo premuto sul punto.
 Dopo ogni modifica cambia `VERSIONE` in `sw.js` (per esempio `lubiana-v2`), così i telefoni scaricano l'aggiornamento.
 
