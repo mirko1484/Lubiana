@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F4E79">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lubiana">
+<title>Lubiana vicino a me</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1>Lubiana <span>vicino a me</span></h1>
+    <div class="seg" role="group" aria-label="Distanze da">
+      <button data-origin="me" class="active">📍 Io</button>
+      <button data-origin="hotel">🛏️ Albergo</button>
+    </div>
+  </div>
+  <div id="status" class="status">Cerco la tua posizione…</div>
+</header>
+
+<main>
+  <!-- VICINO -->
+  <section id="view-vicino" class="view active">
+    <div id="chips" class="chips"></div>
+    <div id="lista" class="lista"></div>
+  </section>
+
+  <!-- MAPPA -->
+  <section id="view-mappa" class="view">
+    <div id="map"></div>
+    <div id="pick-banner" class="pick-banner hidden">Tocca la mappa nel punto del tuo albergo <button id="pick-cancel">Annulla</button></div>
+    <button id="btn-center" class="fab" title="Centra su di me">◎</button>
+  </section>
+
+  <!-- PROGRAMMA -->
+  <section id="view-programma" class="view">
+    <div id="programma" class="programma"></div>
+  </section>
+
+  <!-- ALBERGO -->
+  <section id="view-albergo" class="view">
+    <div class="card pad">
+      <h2>Il mio albergo</h2>
+      <div id="hotel-current" class="hotel-current"></div>
+    </div>
+    <div class="card pad">
+      <h3>Scegli dalla lista</h3>
+      <select id="hotel-select"></select>
+      <button id="hotel-from-list" class="btn primary full">Imposta questo</button>
+    </div>
+    <div class="card pad">
+      <h3>Oppure inseriscilo tu</h3>
+      <label>Nome<input id="hotel-name" type="text" placeholder="es. Hotel Cubo"></label>
+      <label>Link Google Maps o coordinate
+        <input id="hotel-coords" type="text" placeholder="46.0514, 14.5061  oppure  https://maps.google…/@46.05,14.50…">
+      </label>
+      <p class="hint">Su Google Maps: tieni premuto sul punto → copia le coordinate che compaiono in alto e incollale qui.</p>
+      <button id="hotel-from-text" class="btn primary full">Salva</button>
+      <div class="row2">
+        <button id="hotel-from-gps" class="btn full">📍 Sono qui adesso</button>
+        <button id="hotel-from-map" class="btn full">🗺️ Scegli sulla mappa</button>
+      </div>
+      <p id="hotel-msg" class="hint"></p>
+    </div>
+    <div class="card pad">
+      <h3>Dati dell'app</h3>
+      <button id="reset-visti" class="btn full">Azzera i posti segnati come visti</button>
+      <p class="hint">Tutto resta salvato solo su questo telefono.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-view="vicino" class="active"><span>🧭</span>Vicino</button>
+  <button data-view="mappa"><span>🗺️</span>Mappa</button>
+  <button data-view="programma"><span>📅</span>Programma</button>
+  <button data-view="albergo"><span>🛏️</span>Albergo</button>
+</nav>
+
+<!-- Scheda dettaglio -->
+<div id="sheet-bg" class="sheet-bg hidden"></div>
+<div id="sheet" class="sheet hidden" role="dialog" aria-modal="true"></div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
